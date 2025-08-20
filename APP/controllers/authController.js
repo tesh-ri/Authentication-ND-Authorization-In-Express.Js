@@ -431,6 +431,14 @@ exports.verifyPasswordVerificationCode=async(req , res)=>{
           message:"User does not exist"
         })
       }
+      const isSamePassword = await bcrypt.compare(newPassword, existingUser.password);
+if (isSamePassword) {
+  return res.status(400).json({
+    success: false,
+    message: "New password cannot be the same as the old password"
+  });
+}
+
       // now check opt expiry time
        if (Date.now() - existingUser.forgotPasswordCodeValidation > 5 * 60 * 1000) {
       return res.status(400).json({
@@ -456,7 +464,7 @@ exports.verifyPasswordVerificationCode=async(req , res)=>{
 
     return res.status(200).json({
       success: true,
-      message: "Password has changed Successfully",
+      message: "Password has been changed Successfully",
     });
 
 
