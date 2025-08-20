@@ -1,4 +1,4 @@
-# Authentication And Authorization Concepts we are learning
+# I am learning Authentication And Authorization Concepts 
 
 ### How does Bcrypt hash the password ?
 #### 1st create a salt , then combbine both salt +pswd , then hash the combine string using algorithm{bcrypt, Argon , etc}, then after attach the salt+hashedpswd ===your_new_hashed_pswd
